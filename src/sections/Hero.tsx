@@ -54,9 +54,11 @@ export default function Hero() {
               <span className="font-light block text-white/95">TRAN GIA</span>
               <span className="font-extrabold font-sora block text-primary mt-2">HUY</span>
             </h1>
-            <h2 className="text-xl md:text-2xl font-sora tracking-tight text-white/90 mt-4 flex flex-wrap gap-x-2">
+            <h2 className="text-xl md:text-2xl font-sora tracking-tight text-white/90 mt-4 flex flex-wrap items-baseline gap-x-2">
               <span className="font-light">Specializing in</span>
-              <span className="font-extrabold text-primary">{profileData.role}</span>
+              <span className="font-extrabold text-primary">Business Analysis</span>
+              <span className="font-light text-white/75">&amp;</span>
+              <span className="font-bold text-white/95">Frontend Engineering</span>
             </h2>
           </motion.div>
 
