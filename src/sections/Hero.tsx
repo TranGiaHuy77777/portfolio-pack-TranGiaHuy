@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, GraduationCap, Award, BookOpen } from 'lucide-react';
+import { ArrowRight, GraduationCap, Target, BookOpen } from 'lucide-react';
 import Scene3D from '../components/Scene3D';
 import MagneticButton from '../components/MagneticButton';
 import profileData from '../profile.json';
@@ -106,7 +106,7 @@ export default function Hero() {
                   {idx === 0 ? (
                     <GraduationCap size={16} />
                   ) : idx === 1 ? (
-                    <Award size={16} />
+                    <Target size={16} />
                   ) : (
                     <BookOpen size={16} />
                   )}
