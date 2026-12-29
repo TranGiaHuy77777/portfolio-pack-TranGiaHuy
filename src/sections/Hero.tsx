@@ -96,7 +96,7 @@ export default function Hero() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="bg-[#131315]/80 border border-white/[0.04] p-6 rounded-sm flex flex-col justify-between h-[120px] hover:border-primary/20 transition-all duration-300"
+              className="bg-[#131315]/80 border border-white/[0.04] p-6 rounded-sm flex flex-col justify-between min-h-[120px] gap-3 hover:border-primary/20 transition-all duration-300"
             >
               <div className="flex justify-between items-center">
                 <span className="text-2xl font-serif italic font-light text-primary">

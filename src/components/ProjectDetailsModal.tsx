@@ -893,13 +893,26 @@ function MumCareServerLogsMockup() {
 // ====================================================
 
 export default function ProjectDetailsModal({ project, onClose }: ProjectDetailsModalProps) {
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [showSimulator, setShowSimulator] = useState(true);
+  const hasSimulatorForSlide = (type: string) => {
+    if (project.id === 'parking-building-management') {
+      return ['landing', 'dashboard', 'reservation', 'subscriptions', 'analytics', 'logs'].includes(type);
+    }
+    if (project.id === 'mumcare-platform') {
+      return ['shop', 'milestones', 'server'].includes(type);
+    }
+    return ['dashboard', 'reservation', 'analytics'].includes(type);
+  };
 
-  // Reset to simulator view when changing slide
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [showSimulator, setShowSimulator] = useState(() =>
+    hasSimulatorForSlide(project.gallery[0]?.type ?? '')
+  );
+
+  // Reset simulator toggle cleanly when changing slide
   useEffect(() => {
-    setShowSimulator(true);
-  }, [activeSlide]);
+    setShowSimulator(hasSimulatorForSlide(project.gallery[activeSlide]?.type ?? ''));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeSlide, project.id]);
 
   // Close on ESC key
   useEffect(() => {
@@ -976,17 +989,23 @@ export default function ProjectDetailsModal({ project, onClose }: ProjectDetails
               <>
                 <div>
                   <div className="flex justify-between items-center mb-4">
-                    {project.gallery[activeSlide].image ? (
-                      <button
-                        onClick={() => setShowSimulator(!showSimulator)}
-                        className="flex items-center gap-1.5 px-3 py-1 border rounded-sm text-[9px] font-bold hover:scale-[1.01] transition-all cursor-pointer bg-primary/5 border-primary/20 text-primary hover:bg-primary/10"
-                      >
-                        <Sparkles size={10} />
-                        {showSimulator ? "VIEW REAL SCREENSHOT" : "ACTIVATE LIVE SIMULATOR"}
-                      </button>
+                    {hasSimulatorForSlide(project.gallery[activeSlide].type) ? (
+                      project.gallery[activeSlide].image ? (
+                        <button
+                          onClick={() => setShowSimulator(!showSimulator)}
+                          className="flex items-center gap-1.5 px-3 py-1 border rounded-sm text-[9px] font-bold hover:scale-[1.01] transition-all cursor-pointer bg-primary/5 border-primary/20 text-primary hover:bg-primary/10"
+                        >
+                          <Sparkles size={10} />
+                          {showSimulator ? "VIEW REAL SCREENSHOT" : "ACTIVATE LIVE SIMULATOR"}
+                        </button>
+                      ) : (
+                        <span className="text-[9px] tracking-widest text-primary font-bold uppercase font-sora">
+                          LIVE INTERACTIVE SIMULATOR
+                        </span>
+                      )
                     ) : (
                       <span className="text-[9px] tracking-widest text-primary font-bold uppercase font-sora">
-                        LIVE INTERACTIVE SIMULATOR
+                        REAL SCREENSHOT
                       </span>
                     )}
                     <span className="text-[9px] text-gray-500 font-mono tracking-widest uppercase">
@@ -996,7 +1015,7 @@ export default function ProjectDetailsModal({ project, onClose }: ProjectDetails
 
                   {/* Showcase Screen */}
                   <div className="aspect-[4/3] w-full rounded-sm overflow-hidden border border-white/[0.04] shadow-inner relative bg-[#09090C] mb-4">
-                    {showSimulator ? (
+                    {showSimulator && hasSimulatorForSlide(project.gallery[activeSlide].type) ? (
                       renderInteractiveMockup(project.gallery[activeSlide].type)
                     ) : (
                       <img

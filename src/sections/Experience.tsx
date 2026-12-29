@@ -1,6 +1,12 @@
-import { motion } from 'framer-motion';
-import { Briefcase } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Briefcase, X } from 'lucide-react';
 import profileData from '../profile.json';
+
+interface ExperienceImage {
+  src: string;
+  caption: string;
+}
 
 interface ExperienceItem {
   company: string;
@@ -9,10 +15,21 @@ interface ExperienceItem {
   duration?: string;
   highlights: string[];
   tags?: string[];
+  images?: ExperienceImage[];
 }
 
 export default function Experience() {
   const experiences: ExperienceItem[] = profileData.experience;
+  const [selectedImage, setSelectedImage] = useState<ExperienceImage | null>(null);
+
+  useEffect(() => {
+    if (!selectedImage) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedImage(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedImage]);
 
   return (
     <section id="experience" className="py-32 relative overflow-hidden bg-background">
@@ -98,6 +115,31 @@ export default function Experience() {
                     ))}
                   </ul>
 
+                  {/* Proof Gallery Images */}
+                  {exp.images && exp.images.length > 0 && (
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-5 mt-5 border-t border-white/[0.04]">
+                      {exp.images.map((img) => (
+                        <button
+                          key={img.src}
+                          type="button"
+                          onClick={() => setSelectedImage(img)}
+                          className="group/img relative aspect-[4/3] w-full overflow-hidden rounded-sm border border-white/[0.06] bg-[#0B0B0C] cursor-pointer focus:outline-none focus:border-primary/40"
+                        >
+                          <img
+                            src={img.src}
+                            alt={img.caption}
+                            className="w-full h-full object-cover opacity-85 group-hover/img:opacity-100 group-hover/img:scale-105 transition-all duration-500"
+                          />
+                          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-2.5 py-2 text-left">
+                            <span className="text-[9px] font-mono tracking-wider text-gray-200 uppercase">
+                              {img.caption}
+                            </span>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
                   {/* Tags / Badges */}
                   {exp.tags && exp.tags.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 pt-5 mt-5 border-t border-white/[0.04]">
@@ -117,6 +159,40 @@ export default function Experience() {
           })}
         </div>
       </div>
+
+      {/* Image Lightbox */}
+      <AnimatePresence>
+        {selectedImage && (
+          <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 md:p-8">
+            <div className="absolute inset-0" onClick={() => setSelectedImage(null)} />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="relative z-10 max-w-4xl w-full bg-[#0B0B0C] border border-white/[0.08] rounded-sm overflow-hidden shadow-2xl"
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedImage(null)}
+                aria-label="Close image preview"
+                className="absolute top-3 right-3 z-20 p-1.5 bg-black/60 hover:bg-black/80 text-gray-300 hover:text-white rounded-sm border border-white/10 transition-colors cursor-pointer"
+              >
+                <X size={16} />
+              </button>
+              <img
+                src={selectedImage.src}
+                alt={selectedImage.caption}
+                className="w-full max-h-[80vh] object-contain bg-black"
+              />
+              <div className="px-4 py-3 border-t border-white/[0.06] text-left">
+                <span className="text-[10px] font-mono tracking-widest text-primary uppercase">
+                  {selectedImage.caption}
+                </span>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

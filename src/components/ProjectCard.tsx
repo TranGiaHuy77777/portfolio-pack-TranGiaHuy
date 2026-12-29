@@ -49,8 +49,9 @@ export default function ProjectCard({ project, isFeatured = false, onOpenDetails
   const isParking = project.id === 'parking-building-management';
   const isMumCare = project.id === 'mumcare-platform';
   const isCapstone = project.id === 'ai-cinema';
+  const isMt5 = project.id === 'mt5-trading-system';
   const hasGallery = (project.gallery?.length ?? 0) > 0;
-  const maxVisibleTags = isFeatured ? 8 : project.cover ? 4 : 6;
+  const maxVisibleTags = isFeatured ? 8 : isMt5 ? 6 : project.cover ? 4 : 6;
   const hasDownload = Boolean(project.downloadPath);
   const hasGithub = Boolean(project.github && project.github !== 'private');
   const externalLinks = project.links ?? [];
@@ -91,12 +92,12 @@ export default function ProjectCard({ project, isFeatured = false, onOpenDetails
         <div className={`flex flex-col ${isFeatured ? 'lg:grid lg:grid-cols-12 lg:gap-8' : ''} gap-4`}>
           {project.cover && (
             <div className={`w-full rounded-sm overflow-hidden border relative bg-black/40 border-white/[0.04] ${
-              isFeatured ? 'lg:col-span-5 h-44 lg:h-full min-h-[160px]' : 'h-36'
+              isFeatured ? 'lg:col-span-5 h-44 lg:h-full min-h-[160px]' : isMt5 ? 'h-52' : 'h-36'
             }`}>
               <img
                 src={project.cover}
                 alt={project.title}
-                className="w-full h-full object-cover grayscale opacity-90 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700"
+                className={`w-full h-full ${isMt5 ? 'object-cover object-left-top' : 'object-cover'} grayscale opacity-90 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700`}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#131315] via-transparent to-transparent opacity-80" />
 
@@ -119,6 +120,13 @@ export default function ProjectCard({ project, isFeatured = false, onOpenDetails
                 <div className="absolute top-3 right-3 z-20 bg-[#131315]/95 border border-primary/20 rounded-sm px-2 py-0.5 text-primary flex items-center gap-1.5 text-[8px] font-bold font-sora uppercase tracking-wider">
                   <Sparkles size={10} className="fill-primary text-primary" />
                   <span>PLATFORM</span>
+                </div>
+              )}
+
+              {isMt5 && (
+                <div className="absolute top-3 right-3 z-20 bg-[#131315]/95 border border-primary/20 rounded-sm px-2 py-0.5 text-primary flex items-center gap-1.5 text-[8px] font-bold font-sora uppercase tracking-wider">
+                  <Sparkles size={10} className="fill-primary text-primary" />
+                  <span>MQL5 MARKET</span>
                 </div>
               )}
             </div>
@@ -206,7 +214,7 @@ export default function ProjectCard({ project, isFeatured = false, onOpenDetails
           }`}
         >
           <Layers size={12} />
-          {hasGallery ? 'VIEW INTERACTIVE DEMO' : 'VIEW PROJECT DETAILS'}
+          {hasGallery && !isMt5 ? 'VIEW INTERACTIVE DEMO' : 'VIEW PROJECT DETAILS'}
         </button>
 
         {/* Source/Github/Live Links */}

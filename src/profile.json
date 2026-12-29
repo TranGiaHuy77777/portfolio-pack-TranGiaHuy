@@ -3,13 +3,13 @@
   "role": "Fullstack Developer",
   "focus": "Frontend",
   "tagline": "Building scalable digital products with strong frontend execution and business thinking.",
-  "about": "I build real products, optimize user experience and transform business requirements into scalable technical solutions. Combining startup background and store operations experience with modern React/TypeScript engineering, I build digital products with a deep empathy for business performance and end-user satisfaction.",
+  "about": "Software Engineering graduate from FPT University (Dec 2026) combining 2+ years of real-world retail operations with modern web development and AI-driven workflow automation. Experienced in requirement gathering, UI/UX prototyping, website delivery, and automation pipelines (Google Sheets, Apps Script, Telegram/Gemini APIs), turning complex client needs into practical digital products.",
   "positioning": "Frontend-focused Fullstack Developer",
   "stats": [
     {
       "value": "FPT University",
-      "label": "Undergraduate Student",
-      "description": "Majoring in Software Engineering."
+      "label": "Software Engineering Graduate",
+      "description": "Bachelor of Software Engineering (Sept 2022 – Dec 2026)."
     }
   ],
   "skills": {
@@ -63,6 +63,14 @@
       {
         "name": "PostgreSQL",
         "level": "Intermediate"
+      },
+      {
+        "name": "MongoDB",
+        "level": "Intermediate"
+      },
+      {
+        "name": "SQL",
+        "level": "Intermediate"
       }
     ],
     "tools": [
@@ -93,6 +101,14 @@
         "level": "Expert"
       },
       {
+        "name": "ChatGPT",
+        "level": "Expert"
+      },
+      {
+        "name": "Codex",
+        "level": "Advanced"
+      },
+      {
         "name": "Antigravity",
         "level": "Expert"
       },
@@ -116,43 +132,77 @@
   ],
   "experience": [
     {
-      "company": "Software Engineering & AI Solutions",
-      "role": "Software Engineer & AI Builder",
-      "period": "2025 - Present",
+      "company": "HYLO TECH / Freelance",
+      "role": "Freelance Website & AI Workflow Implementation",
+      "period": "07/2025 - 10/2026",
       "highlights": [
-        "Built web applications and internal tools to solve real-world business and user needs.",
-        "Developed full-stack systems using React, TypeScript, Node.js, and modern AI integrations.",
-        "Designed automation workflows to streamline operational tasks and reduce manual labor.",
-        "Deployed, maintained, and optimized digital products in production environments.",
-        "Researched and integrated emerging technologies to turn business concepts into scalable software."
+        "Gathered requirements from small business and individual clients, analyzing business needs to propose suitable layouts, color palettes, and features for websites and landing pages.",
+        "Delivered websites, landing pages, and automation workflows: handled requirement intake, built rapid demos using AI tools (Antigravity, Codex, ChatGPT, Claude), coordinated with developers, conducted testing, and guided client handovers.",
+        "Built data extraction tools and automated backtesting bots (Google Sheets/Apps Script, Telegram/Gemini API, MQL5 backtesting) following defined risk-management rules."
+      ],
+      "tags": [
+        "Requirement Analysis",
+        "UI/UX Prototyping",
+        "AI Automation",
+        "Client Consultation"
       ]
     },
     {
-      "company": "Motorcycle Parts & Accessories Store",
-      "role": "Store Owner & Operations Manager",
+      "company": "AI Automation & Bot Builder (Personal Project)",
+      "role": "Self-initiated",
+      "period": "06/2026 - Present",
+      "highlights": [
+        "Designed automation workflows and evaluated systems (Telegram Bot, Google Sheets/Apps Script) to extract invoice data and reconcile records against business rules (duplicate receipts, price discrepancies).",
+        "Independently researched, developed, and backtested automated trading bots based on risk-management rules and data analysis (MQL5)."
+      ],
+      "tags": [
+        "Telegram Bot",
+        "Google Sheets/Apps Script",
+        "MQL5",
+        "Data Analysis"
+      ]
+    },
+    {
+      "company": "BT Factory – Motorcycle Parts & Accessories Store",
+      "role": "Store Owner / Business Operations",
       "period": "02/2023 - 09/2025",
       "duration": "2+ Years",
       "highlights": [
-        "Founded, operated, and coordinated retail staff, shift scheduling, and service quality control.",
-        "Managed inventory, reconciled daily revenue and expenses, and optimized cash flow to sustain profit margins.",
-        "Consulted customers directly & online, standardized order-closing workflows, resolved complaints, and improved repeat customer retention."
+        "Established, managed, and led a team of 5 employees across the full operational lifecycle—from procurement and pricing to sales and after-sales service.",
+        "Assigned tasks, set revenue targets, managed order processing, trained staff on consultation procedures, and monitored service quality.",
+        "Handled inventory management, reconciled daily income and expenses, and oversaw cash flow to sustain profit margins and minimize tied-up capital.",
+        "Engaged customers in-person and online, coordinated with suppliers, resolved complaints, refined the product portfolio, and standardized sales-closing workflows to boost retention."
       ],
       "tags": [
         "Operations",
-        "Team Coordination",
-        "Inventory",
-        "Sales"
+        "Team of 5",
+        "Inventory & Cash Flow",
+        "Sales & Retention"
+      ],
+      "images": [
+        {
+          "src": "/experience/bt-factory/logo.jpg",
+          "caption": "BT Factory Brand"
+        },
+        {
+          "src": "/experience/bt-factory/showroom.jpg",
+          "caption": "Showroom & Inventory"
+        },
+        {
+          "src": "/experience/bt-factory/ceiling.jpg",
+          "caption": "Workshop Interior"
+        }
       ]
     },
     {
       "company": "FPT Software",
-      "role": "Software Engineering Intern",
-      "period": "4 Months",
-      "duration": "Internship",
+      "role": "Software Engineering Intern / Development & Deployment",
+      "period": "06/2025 - 10/2025",
+      "duration": "4 Months",
       "highlights": [
-        "Worked in an enterprise-standard software development project environment.",
-        "Collaborated with the engineering team to read requirements, test features, and document processing flows.",
-        "Built strong communication workflows bridging business analysis (BA) requirements and technical implementation."
+        "Worked within an enterprise software project environment at FPT Software for four months.",
+        "Collaborated with the development team to review requirements, test features, document process flows, and manage project handovers and revisions based on feedback.",
+        "Built practical experience bridging business requirements and technical teams to support Business Analysis (BA) and website implementation consulting."
       ],
       "tags": [
         "Software Engineering",
@@ -322,18 +372,19 @@
     {
       "id": "hylo-tech",
       "title": "HYLO TECH – Website & AI Workflow Automation",
-      "subtitle": "A service platform delivering websites, landing pages, and AI-powered workflow automation for individuals and SMEs. Handles requirement intake, rapid demo builds to close deals, automated form/Zalo lead syncing to Google Sheets & Apps Script, and milestone-based delivery.",
+      "subtitle": "Delivering websites, landing pages, and AI-powered workflow automation for individuals and SMEs. Handles requirement gathering (layouts, color palettes, features), rapid demos via AI tools (Antigravity, Codex, ChatGPT, Claude), developer coordination, testing, and guided client handovers—plus automated form/Zalo & invoice data pipelines via Google Sheets, Apps Script, and Telegram/Gemini APIs.",
       "category": "venture",
-      "period": "07/2025 – Present",
+      "period": "07/2025 – 10/2026",
       "role": "Co-founder & Builder",
-      "businessGoal": "Provide practical websites, landing pages, and AI workflow automation tailored for individuals and small businesses (SMEs), turning manual lead intake into streamlined automated pipelines.",
-      "challenges": "Translating diverse client business requirements into rapid, persuasive demo builds while reliably integrating form and Zalo data into Google Sheets and Apps Script across milestone deliveries.",
-      "learnings": "Gained end-to-end product execution skills across client consultation, rapid UI/UX prototyping, AI workflow automation, and structured project handoffs.",
+      "businessGoal": "Provide practical websites, landing pages, and AI workflow automation tailored for individuals and small businesses (SMEs), turning manual lead intake and invoice tracking into streamlined automated pipelines.",
+      "challenges": "Translating diverse client business requirements into rapid, persuasive demo builds while reliably integrating form, Zalo, and invoice reconciliation workflows (duplicate receipts, price discrepancies) into Google Sheets and Apps Script across milestone deliveries.",
+      "learnings": "Gained end-to-end product execution skills across client consultation, rapid UI/UX prototyping, AI workflow automation, developer coordination, QA testing, and structured client handoffs.",
       "techStack": [
         "Next.js",
         "AI Automation",
         "Google Sheets/Apps Script",
-        "UI/UX",
+        "Telegram/Gemini API",
+        "UI/UX Prototyping",
         "Client Consultation"
       ],
       "downloadPath": "",
@@ -343,31 +394,40 @@
     },
     {
       "id": "mt5-trading-system",
-      "title": "Market Data Analysis & Algorithmic Trading System (MQL5 / MT5)",
-      "subtitle": "A stock analysis and macro-news aggregation tool for screening opportunities and entry/exit setups, paired with an automated Expert Advisor on MetaTrader 5. Features multi-timeframe backtesting (D1/H4/H1), quantitative risk management (dynamic Stop Loss, drawdown limits), and 24/7 VPS operation generating steady real-world supplemental income from personal capital.",
+      "title": "Market Data Analysis & Algorithmic Trading Bot (MQL5 / MT5)",
+      "subtitle": "Stock analysis and macro-news aggregation tool for screening opportunities and entry/exit setups, paired with 3 published MetaTrader 5 Expert Advisors (Master Gold, Aureus NY Session, RedNews EA) on the MQL5 Market. Features multi-timeframe backtesting (D1/H4/H1), quantitative risk management (dynamic Stop Loss, drawdown limits), and 24/7 VPS operation generating steady supplemental income from personal capital.",
       "category": "venture",
       "period": "06/2025 – 12/2026",
+      "cover": "/projects/mt5-trading-system/cover.jpg",
       "role": "Personal Project",
-      "businessGoal": "Combine stock analysis and macroeconomic news synthesis with disciplined automated trading on MetaTrader 5 to generate consistent supplemental income from personal capital while studying.",
-      "challenges": "Validating multi-timeframe strategies (D1/H4/H1) across changing market regimes while enforcing strict quantitative risk controls—dynamic Stop Loss and drawdown caps—continuously on a 24/7 VPS.",
-      "learnings": "Developed hands-on expertise in MQL5 Expert Advisor development, systematic backtesting, quantitative risk management, and macro-driven market analysis.",
+      "businessGoal": "Combine stock analysis and macroeconomic news synthesis with disciplined automated trading bots on MetaTrader 5 to generate consistent supplemental income from personal capital while studying.",
+      "challenges": "Validating multi-timeframe strategies (D1/H4/H1) across changing market regimes while enforcing strict quantitative risk-management rules—dynamic Stop Loss and drawdown caps—continuously on a 24/7 VPS.",
+      "learnings": "Developed hands-on expertise in MQL5 Expert Advisor development, publishing commercial EAs on the MQL5 Market, systematic backtesting, quantitative risk management, and macro-driven data analysis.",
       "techStack": [
         "MQL5",
         "MetaTrader 5",
         "Algorithmic Trading",
+        "Backtesting",
         "Risk Management",
         "Market Analysis"
       ],
       "downloadPath": "",
       "github": "",
       "demo": "",
-      "gallery": []
+      "gallery": [
+        {
+          "type": "marketplace",
+          "image": "/projects/mt5-trading-system/cover.jpg",
+          "title": "Published MQL5 Market Seller Profile",
+          "description": "Three MetaTrader 5 Expert Advisors published on the MQL5 Market: Master Gold Tre... (69 USD), Aureus NY Sessio... (129 USD), and RedNews EA Huy... (149 USD)."
+        }
+      ]
     },
     {
       "id": "ai-cinema",
       "title": "AI Cinema – Coin-Based Streaming System",
       "subtitle": "Capstone Project: A Coin-Based Streaming System for AI-Generated Movies — multi-role ecosystem connecting Viewer Web, Studio Portal, and Backend API.",
-      "subject": "Capstone Project",
+      "subject": "Capstone Project · Dec 2026",
       "role": "Capstone Project",
       "businessGoal": "Build a coin-based streaming platform tailored for AI-generated movies, connecting viewers, creators, studios, reviewers, staff, and administrators in one unified ecosystem.",
       "challenges": "Coordinating three live web services (Viewer Web FE, Studio Portal, and Backend API) with role-based workflows across Studio, Creator, Reviewer, Staff, and Admin accounts.",
