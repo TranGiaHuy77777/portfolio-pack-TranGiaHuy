@@ -375,6 +375,7 @@
       "subtitle": "Delivering websites, landing pages, and AI-powered workflow automation for individuals and SMEs. Handles requirement gathering (layouts, color palettes, features), rapid demos via AI tools (Antigravity, Codex, ChatGPT, Claude), developer coordination, testing, and guided client handovers—plus automated form/Zalo & invoice data pipelines via Google Sheets, Apps Script, and Telegram/Gemini APIs.",
       "category": "venture",
       "period": "07/2025 – 10/2026",
+      "cover": "/projects/hylo-tech/cover.png",
       "role": "Co-founder & Builder",
       "businessGoal": "Provide practical websites, landing pages, and AI workflow automation tailored for individuals and small businesses (SMEs), turning manual lead intake and invoice tracking into streamlined automated pipelines.",
       "challenges": "Translating diverse client business requirements into rapid, persuasive demo builds while reliably integrating form, Zalo, and invoice reconciliation workflows (duplicate receipts, price discrepancies) into Google Sheets and Apps Script across milestone deliveries.",
@@ -390,7 +391,14 @@
       "downloadPath": "",
       "github": "",
       "demo": "",
-      "gallery": []
+      "gallery": [
+        {
+          "type": "website",
+          "image": "/projects/hylo-tech/cover.png",
+          "title": "HYLO TECH Landing Page",
+          "description": "Production landing page for HYLO TECH showcasing web design & AI workflow automation services, Zalo consultation CTA, pricing, and an interactive AI quote assistant."
+        }
+      ]
     },
     {
       "id": "mt5-trading-system",
