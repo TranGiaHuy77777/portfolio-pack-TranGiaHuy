@@ -15,16 +15,20 @@ interface Project {
   downloadPath: string;
   github: string;
   demo: string;
-  gallery: { type: string; title: string; description: string }[];
+  gallery: { type: string; image?: string; title: string; description: string }[];
   subject?: string;
   cover?: string;
+  category?: string;
+  period?: string;
 }
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
-  const personalProjects = profileData.projects.filter(p => p.id === 'stock-ai');
-  const academicProjects = profileData.projects.filter(p => p.id !== 'stock-ai');
+  const projects: Project[] = profileData.projects;
+  const personalProjects = projects.filter(p => p.id === 'stock-ai');
+  const academicProjects = projects.filter(p => p.id !== 'stock-ai' && p.category !== 'venture');
+  const ventureProjects = projects.filter(p => p.category === 'venture');
 
   return (
     <section id="projects" className="py-32 relative overflow-hidden bg-background">
@@ -76,6 +80,25 @@ export default function Projects() {
             </div>
           </div>
         </div>
+
+        {/* Ventures & Automation Row (1 col mobile, 2 cols desktop) */}
+        {ventureProjects.length > 0 && (
+          <div className="flex flex-col gap-4 max-w-6xl w-full mx-auto">
+            <span className="text-[9px] font-bold font-mono tracking-widest text-primary uppercase text-left pl-1">
+              [ ventures & automation ]
+            </span>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+              {ventureProjects.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  isFeatured={false}
+                  onOpenDetails={() => setSelectedProject(project)}
+                />
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Detailed Fullscreen Modal */}
         {selectedProject && (

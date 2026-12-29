@@ -16,6 +16,8 @@ interface Project {
   challenges?: string;
   subject?: string;
   cover?: string;
+  period?: string;
+  gallery?: { type: string; image?: string; title: string; description: string }[];
 }
 
 interface ProjectCardProps {
@@ -44,6 +46,11 @@ export default function ProjectCard({ project, isFeatured = false, onOpenDetails
   const isStockAi = project.id === 'stock-ai';
   const isParking = project.id === 'parking-building-management';
   const isMumCare = project.id === 'mumcare-platform';
+  const hasGallery = (project.gallery?.length ?? 0) > 0;
+  const maxVisibleTags = isFeatured ? 8 : project.cover ? 4 : 6;
+  const hasDownload = Boolean(project.downloadPath);
+  const hasGithub = Boolean(project.github && project.github !== 'private');
+  const linkCount = (hasDownload ? 1 : 0) + (hasGithub ? 1 : 0) + (project.githubBE ? 1 : 0);
 
   return (
     <motion.div
@@ -52,7 +59,9 @@ export default function ProjectCard({ project, isFeatured = false, onOpenDetails
       className={`group relative bg-[#131315]/80 backdrop-blur-md rounded-sm p-6 md:p-8 flex flex-col justify-between transition-all duration-500 border text-left ${
         isFeatured
           ? 'min-h-[500px] lg:min-h-[480px] border-primary/20 hover:border-primary/40 hover:-translate-y-1'
-          : 'min-h-[440px] border-white/[0.04] hover:border-primary/25 hover:-translate-y-1'
+          : project.cover
+          ? 'min-h-[440px] border-white/[0.04] hover:border-primary/25 hover:-translate-y-1'
+          : 'h-full min-h-[320px] border-white/[0.04] hover:border-primary/25 hover:-translate-y-1'
       }`}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -123,6 +132,11 @@ export default function ProjectCard({ project, isFeatured = false, onOpenDetails
                     {project.id === 'stock-ai' ? '🔬 ' : '📚 '}{project.subject}
                   </span>
                 )}
+                {project.period && (
+                  <span className="text-[8px] px-2 py-0.5 rounded-sm font-bold font-mono tracking-widest border bg-white/5 border-white/10 text-gray-400">
+                    {project.period}
+                  </span>
+                )}
               </div>
             </div>
 
@@ -161,7 +175,7 @@ export default function ProjectCard({ project, isFeatured = false, onOpenDetails
 
         {/* Tech Stack List */}
         <div className="flex flex-wrap gap-1 mt-auto pt-2 border-t border-white/[0.04]">
-          {project.techStack.slice(0, isFeatured ? 8 : 4).map(tech => (
+          {project.techStack.slice(0, maxVisibleTags).map(tech => (
             <span
               key={tech}
               className="text-[9px] bg-[#0B0B0C] border border-white/[0.04] rounded-sm px-2 py-0.5 text-gray-300 font-mono"
@@ -169,9 +183,9 @@ export default function ProjectCard({ project, isFeatured = false, onOpenDetails
               {tech}
             </span>
           ))}
-          {project.techStack.length > (isFeatured ? 8 : 4) && (
+          {project.techStack.length > maxVisibleTags && (
             <span className="text-[9px] bg-[#0B0B0C] border border-white/[0.04] rounded-sm px-1.5 py-0.5 text-gray-500 font-mono">
-              +{project.techStack.length - (isFeatured ? 8 : 4)}
+              +{project.techStack.length - maxVisibleTags}
             </span>
           )}
         </div>
@@ -188,47 +202,51 @@ export default function ProjectCard({ project, isFeatured = false, onOpenDetails
           }`}
         >
           <Layers size={12} />
-          VIEW INTERACTIVE DEMO
+          {hasGallery ? 'VIEW INTERACTIVE DEMO' : 'VIEW PROJECT DETAILS'}
         </button>
 
         {/* Source/Github Links */}
-        <div className={`grid ${project.github && project.github !== 'private' ? (project.githubBE ? 'grid-cols-3' : 'grid-cols-2') : 'grid-cols-1'} gap-2 mt-1`}>
-          <a
-            href={project.downloadPath}
-            download={!project.downloadPath.startsWith('http')}
-            target={project.downloadPath.startsWith('http') ? '_blank' : undefined}
-            rel={project.downloadPath.startsWith('http') ? 'noreferrer' : undefined}
-            onClick={(e) => e.stopPropagation()}
-            className="py-2 bg-[#0B0B0C] hover:bg-[#131315] border border-white/[0.04] text-gray-400 hover:text-white font-sora font-semibold text-[9px] tracking-wider uppercase rounded-sm flex items-center justify-center gap-1.5 transition-colors"
-          >
-            <Download size={10} />
-            {project.id === 'stock-ai' ? '(.EXE)' : '(.RAR)'}
-          </a>
-          {project.github && project.github !== 'private' && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="py-2 bg-[#0B0B0C] hover:bg-[#131315] border border-white/[0.04] text-gray-400 hover:text-white font-sora font-semibold text-[9px] tracking-wider uppercase rounded-sm flex items-center justify-center gap-1.5 transition-colors"
-            >
-              <ExternalLink size={10} />
-              {project.githubBE ? 'FE CODE' : 'GITHUB'}
-            </a>
-          )}
-          {project.githubBE && (
-            <a
-              href={project.githubBE}
-              target="_blank"
-              rel="noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="py-2 bg-[#0B0B0C] hover:bg-[#131315] border border-white/[0.04] text-gray-400 hover:text-white font-sora font-semibold text-[9px] tracking-wider uppercase rounded-sm flex items-center justify-center gap-1.5 transition-colors"
-            >
-              <ExternalLink size={10} />
-              BE CODE
-            </a>
-          )}
-        </div>
+        {linkCount > 0 && (
+          <div className={`grid ${linkCount === 3 ? 'grid-cols-3' : linkCount === 2 ? 'grid-cols-2' : 'grid-cols-1'} gap-2 mt-1`}>
+            {hasDownload && (
+              <a
+                href={project.downloadPath}
+                download={!project.downloadPath.startsWith('http')}
+                target={project.downloadPath.startsWith('http') ? '_blank' : undefined}
+                rel={project.downloadPath.startsWith('http') ? 'noreferrer' : undefined}
+                onClick={(e) => e.stopPropagation()}
+                className="py-2 bg-[#0B0B0C] hover:bg-[#131315] border border-white/[0.04] text-gray-400 hover:text-white font-sora font-semibold text-[9px] tracking-wider uppercase rounded-sm flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <Download size={10} />
+                {project.id === 'stock-ai' ? '(.EXE)' : '(.RAR)'}
+              </a>
+            )}
+            {hasGithub && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="py-2 bg-[#0B0B0C] hover:bg-[#131315] border border-white/[0.04] text-gray-400 hover:text-white font-sora font-semibold text-[9px] tracking-wider uppercase rounded-sm flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <ExternalLink size={10} />
+                {project.githubBE ? 'FE CODE' : 'GITHUB'}
+              </a>
+            )}
+            {project.githubBE && (
+              <a
+                href={project.githubBE}
+                target="_blank"
+                rel="noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="py-2 bg-[#0B0B0C] hover:bg-[#131315] border border-white/[0.04] text-gray-400 hover:text-white font-sora font-semibold text-[9px] tracking-wider uppercase rounded-sm flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <ExternalLink size={10} />
+                BE CODE
+              </a>
+            )}
+          </div>
+        )}
 
         {project.github === 'private' && (
           <p className="text-[8px] text-[#E07A5F] font-bold font-sans italic text-center mt-2 flex items-center justify-center gap-1">

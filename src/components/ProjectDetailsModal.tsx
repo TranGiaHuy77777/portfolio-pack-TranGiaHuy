@@ -25,6 +25,7 @@ interface Project {
   gallery: { type: string; image?: string; title: string; description: string }[];
   subject?: string;
   cover?: string;
+  period?: string;
 }
 
 interface ProjectDetailsModalProps {
@@ -937,6 +938,9 @@ export default function ProjectDetailsModal({ project, onClose }: ProjectDetails
   };
 
   const isStockAi = project.id === 'stock-ai';
+  const hasGallery = project.gallery.length > 0;
+  const hasDownload = Boolean(project.downloadPath);
+  const hasGithub = Boolean(project.github && project.github !== 'private');
 
   return (
     <AnimatePresence>
@@ -964,61 +968,97 @@ export default function ProjectDetailsModal({ project, onClose }: ProjectDetails
 
           {/* Left panel: Media & Interactive Mockup (6 cols) */}
           <div className="col-span-1 md:col-span-6 bg-black/40 p-6 md:p-8 border-b md:border-b-0 md:border-r border-white/[0.04] flex flex-col justify-between h-[45vh] md:h-full overflow-y-auto">
-             <div>
-              <div className="flex justify-between items-center mb-4">
-                {project.gallery[activeSlide].image ? (
-                  <button
-                    onClick={() => setShowSimulator(!showSimulator)}
-                    className="flex items-center gap-1.5 px-3 py-1 border rounded-sm text-[9px] font-bold hover:scale-[1.01] transition-all cursor-pointer bg-primary/5 border-primary/20 text-primary hover:bg-primary/10"
-                  >
-                    <Sparkles size={10} />
-                    {showSimulator ? "VIEW REAL SCREENSHOT" : "ACTIVATE LIVE SIMULATOR"}
-                  </button>
-                ) : (
-                  <span className="text-[9px] tracking-widest text-primary font-bold uppercase font-sora">
-                    LIVE INTERACTIVE SIMULATOR
+            {hasGallery ? (
+              <>
+                <div>
+                  <div className="flex justify-between items-center mb-4">
+                    {project.gallery[activeSlide].image ? (
+                      <button
+                        onClick={() => setShowSimulator(!showSimulator)}
+                        className="flex items-center gap-1.5 px-3 py-1 border rounded-sm text-[9px] font-bold hover:scale-[1.01] transition-all cursor-pointer bg-primary/5 border-primary/20 text-primary hover:bg-primary/10"
+                      >
+                        <Sparkles size={10} />
+                        {showSimulator ? "VIEW REAL SCREENSHOT" : "ACTIVATE LIVE SIMULATOR"}
+                      </button>
+                    ) : (
+                      <span className="text-[9px] tracking-widest text-primary font-bold uppercase font-sora">
+                        LIVE INTERACTIVE SIMULATOR
+                      </span>
+                    )}
+                    <span className="text-[9px] text-gray-500 font-mono tracking-widest uppercase">
+                      SLIDE {activeSlide + 1} OF {project.gallery.length}
+                    </span>
+                  </div>
+
+                  {/* Showcase Screen */}
+                  <div className="aspect-[4/3] w-full rounded-sm overflow-hidden border border-white/[0.04] shadow-inner relative bg-[#09090C] mb-4">
+                    {showSimulator ? (
+                      renderInteractiveMockup(project.gallery[activeSlide].type)
+                    ) : (
+                      <img
+                        src={project.gallery[activeSlide].image}
+                        alt={project.gallery[activeSlide].title}
+                        className="w-full h-full object-contain bg-[#0B0B0C] grayscale hover:grayscale-0 transition-all duration-500"
+                      />
+                    )}
+                  </div>
+
+                  <h4 className="text-white font-sora font-semibold text-sm mb-1 text-left">
+                    {project.gallery[activeSlide].title}
+                  </h4>
+                  <p className="text-gray-400 text-xs leading-relaxed font-sans text-left">
+                    {project.gallery[activeSlide].description}
+                  </p>
+                </div>
+
+                {/* Slider Dots */}
+                <div className="flex gap-2 justify-center mt-6">
+                  {project.gallery.map((_, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => setActiveSlide(idx)}
+                      className={`h-1 rounded-sm transition-all duration-300 cursor-pointer ${
+                        activeSlide === idx
+                          ? 'w-6 bg-primary'
+                          : 'w-2 bg-gray-700 hover:bg-gray-500'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div className="h-full flex flex-col justify-center items-start text-left gap-5 bg-[#131315]/60 border border-white/[0.04] rounded-sm p-6 md:p-8">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[9px] px-2.5 py-0.5 rounded-sm font-bold font-mono tracking-widest border bg-primary/5 border-primary/20 text-primary uppercase">
+                    {project.role}
                   </span>
-                )}
-                <span className="text-[9px] text-gray-500 font-mono tracking-widest uppercase">
-                  SLIDE {activeSlide + 1} OF {project.gallery.length}
-                </span>
+                  {project.period && (
+                    <span className="text-[9px] px-2.5 py-0.5 rounded-sm font-bold font-mono tracking-widest border bg-white/5 border-white/10 text-gray-400">
+                      {project.period}
+                    </span>
+                  )}
+                </div>
+                <div>
+                  <h3 className="text-2xl md:text-3xl font-sora font-bold text-white leading-tight">
+                    {project.title}
+                  </h3>
+                  <p className="text-xs text-[#A0A0A5] font-sans leading-relaxed mt-3">
+                    {project.subtitle}
+                  </p>
+                </div>
+                <div className="w-12 h-[1px] bg-primary/60" />
+                <div className="flex flex-wrap gap-1.5">
+                  {project.techStack.map(tech => (
+                    <span
+                      key={tech}
+                      className="px-2 py-0.5 bg-[#0B0B0C] border border-white/[0.04] rounded-sm text-[10px] text-gray-300 font-mono"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
-
-              {/* Showcase Screen */}
-              <div className="aspect-[4/3] w-full rounded-sm overflow-hidden border border-white/[0.04] shadow-inner relative bg-[#09090C] mb-4">
-                {showSimulator ? (
-                  renderInteractiveMockup(project.gallery[activeSlide].type)
-                ) : (
-                  <img
-                    src={project.gallery[activeSlide].image}
-                    alt={project.gallery[activeSlide].title}
-                    className="w-full h-full object-contain bg-[#0B0B0C] grayscale hover:grayscale-0 transition-all duration-500"
-                  />
-                )}
-              </div>
-
-              <h4 className="text-white font-sora font-semibold text-sm mb-1 text-left">
-                {project.gallery[activeSlide].title}
-              </h4>
-              <p className="text-gray-400 text-xs leading-relaxed font-sans text-left">
-                {project.gallery[activeSlide].description}
-              </p>
-            </div>
-
-            {/* Slider Dots */}
-            <div className="flex gap-2 justify-center mt-6">
-              {project.gallery.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setActiveSlide(idx)}
-                  className={`h-1 rounded-sm transition-all duration-300 cursor-pointer ${
-                    activeSlide === idx 
-                      ? 'w-6 bg-primary' 
-                      : 'w-2 bg-gray-700 hover:bg-gray-500'
-                  }`}
-                />
-              ))}
-            </div>
+            )}
           </div>
 
           {/* Right panel: Details & Spec Copy (6 cols) */}
@@ -1032,6 +1072,11 @@ export default function ProjectDetailsModal({ project, onClose }: ProjectDetails
                   {project.id === 'mumcare-platform' && (
                     <span className="text-[9px] bg-primary/5 border border-primary/20 px-2 py-0.5 rounded-sm text-primary font-bold font-sora tracking-wide">
                       📱 MOBILE APP (EXPO) + 💻 WEB SYSTEM
+                    </span>
+                  )}
+                  {project.period && (
+                    <span className="text-[9px] px-2.5 py-0.5 rounded-sm font-bold font-mono tracking-wider border bg-white/5 border-white/10 text-gray-400">
+                      {project.period}
                     </span>
                   )}
                   {project.subject && (
@@ -1100,30 +1145,34 @@ export default function ProjectDetailsModal({ project, onClose }: ProjectDetails
             </div>
 
             {/* CTAs */}
-            <div className={`grid grid-cols-1 ${project.github && project.github !== 'private' ? 'sm:grid-cols-2' : ''} gap-3 mt-6 border-t border-white/[0.04] pt-4`}>
-              <a
-                href={project.downloadPath}
-                download={!project.downloadPath.startsWith('http')}
-                target={project.downloadPath.startsWith('http') ? '_blank' : undefined}
-                rel={project.downloadPath.startsWith('http') ? 'noreferrer' : undefined}
-                className="py-2.5 px-4 font-sora font-semibold text-xs rounded-sm flex items-center justify-center gap-1.5 transition-all duration-200 bg-primary border border-primary text-black btn-editorial"
-              >
-                <Download size={14} />
-                DOWNLOAD SOURCE {project.id === 'stock-ai' ? '(.EXE)' : '(.RAR)'}
-              </a>
+            {(hasDownload || hasGithub) && (
+              <div className={`grid grid-cols-1 ${hasDownload && hasGithub ? 'sm:grid-cols-2' : ''} gap-3 mt-6 border-t border-white/[0.04] pt-4`}>
+                {hasDownload && (
+                  <a
+                    href={project.downloadPath}
+                    download={!project.downloadPath.startsWith('http')}
+                    target={project.downloadPath.startsWith('http') ? '_blank' : undefined}
+                    rel={project.downloadPath.startsWith('http') ? 'noreferrer' : undefined}
+                    className="py-2.5 px-4 font-sora font-semibold text-xs rounded-sm flex items-center justify-center gap-1.5 transition-all duration-200 bg-primary border border-primary text-black btn-editorial"
+                  >
+                    <Download size={14} />
+                    DOWNLOAD SOURCE {project.id === 'stock-ai' ? '(.EXE)' : '(.RAR)'}
+                  </a>
+                )}
 
-              {project.github && project.github !== 'private' && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="py-2.5 px-4 bg-[#131315] border border-white/[0.04] text-gray-300 font-sora font-semibold text-xs rounded-sm flex items-center justify-center gap-1.5 hover:border-primary/20 hover:text-white btn-editorial-outline transition-all duration-200"
-                >
-                  <GithubIcon size={14} />
-                  GITHUB CODE
-                </a>
-              )}
-            </div>
+                {hasGithub && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="py-2.5 px-4 bg-[#131315] border border-white/[0.04] text-gray-300 font-sora font-semibold text-xs rounded-sm flex items-center justify-center gap-1.5 hover:border-primary/20 hover:text-white btn-editorial-outline transition-all duration-200"
+                  >
+                    <GithubIcon size={14} />
+                    GITHUB CODE
+                  </a>
+                )}
+              </div>
+            )}
 
             {project.github === 'private' && (
               <p className="text-[10px] text-[#E07A5F] font-bold font-sans italic text-center mt-3 flex items-center justify-center gap-1.5">
