@@ -213,7 +213,7 @@ export default function ProjectCard({ project, onOpenDetails }: ProjectCardProps
             }`}
           >
             <Layers size={12} />
-            {hasGallery && !isVenture ? 'VIEW INTERACTIVE DEMO' : 'VIEW DETAILS'}
+            {hasGallery && !isVenture && !isCapstone ? 'VIEW INTERACTIVE DEMO' : 'VIEW DETAILS'}
           </button>
 
           {/* Secondary Links Strip (uniform height slot so primary buttons stay aligned) */}

@@ -453,6 +453,7 @@
       "title": "AI Cinema – Coin-Based Streaming System",
       "subtitle": "Capstone Project: A Coin-Based Streaming System for AI-Generated Movies — multi-role ecosystem connecting Viewer Web, Studio Portal, and Backend API.",
       "subject": "Capstone Project · Dec 2026",
+      "cover": "/projects/ai-cinema/cover.png",
       "role": "Capstone Project",
       "businessGoal": "Build a coin-based streaming platform tailored for AI-generated movies, connecting viewers, creators, studios, reviewers, staff, and administrators in one unified ecosystem.",
       "challenges": "Coordinating three live web services (Viewer Web FE, Studio Portal, and Backend API) with role-based workflows across Studio, Creator, Reviewer, Staff, and Admin accounts.",
@@ -482,7 +483,14 @@
         }
       ],
       "demoNote": "Multi-role demo accounts (Studio, Creator, Reviewer, Staff, Admin) are available on request via Zalo or the Contact form.",
-      "gallery": []
+      "gallery": [
+        {
+          "type": "portal",
+          "image": "/projects/ai-cinema/cover.png",
+          "title": "AI Cinema Management & Studio Gateway",
+          "description": "Login portal for the AI Cinema multi-role management system with quick access to the Studio Portal."
+        }
+      ]
     }
   ]
 }
