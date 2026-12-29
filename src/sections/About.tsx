@@ -44,6 +44,20 @@ export default function About() {
             <p className="text-xs md:text-sm text-[#A0A0A5] font-sans leading-relaxed">
               I don't just write code; I actively listen to user pain points and operation bottlenecks to translate them into clean, optimized software architectures.
             </p>
+            <ul className="flex flex-col gap-3 text-xs text-[#A0A0A5] font-sans leading-relaxed">
+              <li className="flex gap-2.5 items-start">
+                <span className="text-primary mt-0.5">•</span>
+                <span>
+                  Strong understanding of end-to-end web/app business workflows: translating client pain points into structured user flows, core feature scopes, interactive demos/prototypes, and guided handovers.
+                </span>
+              </li>
+              <li className="flex gap-2.5 items-start">
+                <span className="text-primary mt-0.5">•</span>
+                <span>
+                  Bridged business needs with practical technical solutions (UI/UX layout, data flows, Google Sheets/Apps Script & API automation) so non-technical clients clearly understood how the system works before implementation.
+                </span>
+              </li>
+            </ul>
             <div className="p-5 bg-[#131315]/40 border-l border-primary rounded-none">
               <p className="text-xs font-serif italic text-gray-300 leading-relaxed">
                 "To me, writing code is simply the final execution step. The true value lies in dissecting customer needs and engineering a solution that drives business performance."
