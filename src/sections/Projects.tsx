@@ -24,16 +24,23 @@ interface Project {
   demoNote?: string;
 }
 
+const DISPLAY_ORDER = [
+  'stock-ai',
+  'ai-cinema',
+  'hylo-tech',
+  'mt5-trading-system',
+  'parking-building-management',
+  'mumcare-platform',
+];
+
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
-  const projects: Project[] = profileData.projects;
-  const personalProjects = projects.filter(p => p.id === 'stock-ai');
-  const capstoneProjects = projects.filter(p => p.id === 'ai-cinema');
-  const academicProjects = projects.filter(
-    p => p.id !== 'stock-ai' && p.id !== 'ai-cinema' && p.category !== 'venture'
-  );
-  const ventureProjects = projects.filter(p => p.category === 'venture');
+  const orderedProjects: Project[] = [...profileData.projects].sort((a, b) => {
+    const idxA = DISPLAY_ORDER.indexOf(a.id);
+    const idxB = DISPLAY_ORDER.indexOf(b.id);
+    return (idxA === -1 ? 999 : idxA) - (idxB === -1 ? 999 : idxB);
+  });
 
   return (
     <section id="projects" className="py-32 relative overflow-hidden bg-background">
@@ -41,7 +48,7 @@ export default function Projects() {
 
       <div className="max-width-1440 mx-auto px-6 md:px-12 w-full flex flex-col gap-12">
         {/* Unified Projects Section Header */}
-        <div className="flex flex-col items-center gap-2 mb-8 text-center">
+        <div className="flex flex-col items-center gap-2 mb-4 text-center">
           <span className="text-[10px] font-bold font-sora tracking-[0.25em] text-primary uppercase">
             PROJECTS SHOWCASE
           </span>
@@ -51,76 +58,16 @@ export default function Projects() {
           <div className="w-16 h-[1px] bg-primary mt-4" />
         </div>
 
-        {/* Asymmetrical Bento Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-6xl w-full mx-auto">
-          {/* Left Column: Featured Project (2/3 width) */}
-          <div className="lg:col-span-8 flex flex-col gap-4">
-            <span className="text-[9px] font-bold font-mono tracking-widest text-primary uppercase text-left pl-1">
-              [ featured product & research ]
-            </span>
-            {personalProjects.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                isFeatured={true}
-                onOpenDetails={() => setSelectedProject(project)}
-              />
-            ))}
-          </div>
-
-          {/* Right Column: Other Projects (1/3 width) */}
-          <div className="lg:col-span-4 flex flex-col gap-4">
-            <span className="text-[9px] font-bold font-mono tracking-widest text-primary uppercase text-left pl-1">
-              [ systems & mobile engineering ]
-            </span>
-            <div className="flex flex-col gap-6">
-              {academicProjects.map((project) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  isFeatured={false}
-                  onOpenDetails={() => setSelectedProject(project)}
-                />
-              ))}
-            </div>
-          </div>
+        {/* Clean Symmetrical Grid: 1 col mobile, 2 cols tablet, 3 cols desktop */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl w-full mx-auto items-stretch">
+          {orderedProjects.map((project) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              onOpenDetails={() => setSelectedProject(project)}
+            />
+          ))}
         </div>
-
-        {/* Capstone Project Highlight (Full Width) */}
-        {capstoneProjects.length > 0 && (
-          <div className="flex flex-col gap-4 max-w-6xl w-full mx-auto">
-            <span className="text-[9px] font-bold font-mono tracking-widest text-primary uppercase text-left pl-1">
-              [ capstone project ]
-            </span>
-            {capstoneProjects.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                isFeatured={true}
-                onOpenDetails={() => setSelectedProject(project)}
-              />
-            ))}
-          </div>
-        )}
-
-        {/* Ventures & Automation Row (1 col mobile, 2 cols desktop) */}
-        {ventureProjects.length > 0 && (
-          <div className="flex flex-col gap-4 max-w-6xl w-full mx-auto">
-            <span className="text-[9px] font-bold font-mono tracking-widest text-primary uppercase text-left pl-1">
-              [ ventures & automation ]
-            </span>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-              {ventureProjects.map((project) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  isFeatured={false}
-                  onOpenDetails={() => setSelectedProject(project)}
-                />
-              ))}
-            </div>
-          </div>
-        )}
 
         {/* Detailed Fullscreen Modal */}
         {selectedProject && (

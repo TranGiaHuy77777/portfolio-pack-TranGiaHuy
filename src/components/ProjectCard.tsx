@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useMotionTemplate, useMotionValue } from 'framer-motion';
-import { ExternalLink, Layers, Download, Lock, Crown, Sparkles } from 'lucide-react';
+import { ExternalLink, Layers, Download, Lock, Crown, Sparkles, Clapperboard } from 'lucide-react';
 
 interface Project {
   id: string;
@@ -24,25 +24,28 @@ interface Project {
 
 interface ProjectCardProps {
   project: Project;
-  isFeatured?: boolean;
   onOpenDetails: () => void;
 }
 
-export default function ProjectCard({ project, isFeatured = false, onOpenDetails }: ProjectCardProps) {
+const getShortLinkLabel = (label: string) => {
+  const upper = label.toUpperCase();
+  if (upper.includes('LIVE WEB')) return 'WEB';
+  if (upper.includes('STUDIO')) return 'STUDIO';
+  if (upper.includes('API')) return 'API';
+  return label;
+};
+
+export default function ProjectCard({ project, onOpenDetails }: ProjectCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
 
-  // Custom subtle white light coordinate relative to mouse position
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!cardRef.current) return;
     const { left, top } = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - left;
-    const y = e.clientY - top;
-
-    mouseX.set(x);
-    mouseY.set(y);
+    mouseX.set(e.clientX - left);
+    mouseY.set(e.clientY - top);
   };
 
   const isStockAi = project.id === 'stock-ai';
@@ -52,248 +55,252 @@ export default function ProjectCard({ project, isFeatured = false, onOpenDetails
   const isMt5 = project.id === 'mt5-trading-system';
   const isHylo = project.id === 'hylo-tech';
   const isVenture = isMt5 || isHylo;
+
   const hasGallery = (project.gallery?.length ?? 0) > 0;
-  const maxVisibleTags = isFeatured ? 8 : isVenture ? 6 : project.cover ? 4 : 6;
+  const maxVisibleTags = 4;
   const hasDownload = Boolean(project.downloadPath);
   const hasGithub = Boolean(project.github && project.github !== 'private');
   const externalLinks = project.links ?? [];
-  const linkCount = (hasDownload ? 1 : 0) + (hasGithub ? 1 : 0) + (project.githubBE ? 1 : 0) + externalLinks.length;
+  const linkCount =
+    (hasDownload ? 1 : 0) +
+    (hasGithub ? 1 : 0) +
+    (project.githubBE ? 1 : 0) +
+    externalLinks.length;
+
+  const coverBadge = isStockAi
+    ? { icon: <Crown size={10} className="fill-primary" />, text: 'PREMIER' }
+    : isCapstone
+    ? { icon: <Sparkles size={10} className="fill-primary text-primary" />, text: 'CAPSTONE' }
+    : isHylo
+    ? { icon: <Sparkles size={10} className="fill-primary text-primary" />, text: 'HYLO TECH' }
+    : isMt5
+    ? { icon: <Sparkles size={10} className="fill-primary text-primary" />, text: 'MQL5 MARKET' }
+    : isParking
+    ? { icon: <Sparkles size={10} className="fill-primary text-primary" />, text: 'SYSTEM' }
+    : isMumCare
+    ? { icon: <Sparkles size={10} className="fill-primary text-primary" />, text: 'PLATFORM' }
+    : null;
+
+  const imagePositionClass = isMt5
+    ? 'object-cover object-left-top'
+    : isHylo
+    ? 'object-cover object-top'
+    : 'object-cover';
 
   return (
     <motion.div
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      className={`group relative bg-[#131315]/80 backdrop-blur-md rounded-sm p-6 md:p-8 flex flex-col justify-between transition-all duration-500 border text-left ${
-        isFeatured
-          ? `${project.cover ? 'min-h-[500px] lg:min-h-[480px]' : 'min-h-[340px]'} border-primary/20 hover:border-primary/40 hover:-translate-y-1`
-          : project.cover
-          ? 'min-h-[440px] border-white/[0.04] hover:border-primary/25 hover:-translate-y-1'
-          : 'h-full min-h-[320px] border-white/[0.04] hover:border-primary/25 hover:-translate-y-1'
+      className={`group relative h-full bg-[#131315]/85 backdrop-blur-md rounded-sm overflow-hidden flex flex-col transition-all duration-500 border text-left hover:-translate-y-1 ${
+        isStockAi || isCapstone
+          ? 'border-primary/20 hover:border-primary/45'
+          : 'border-white/[0.06] hover:border-primary/30'
       }`}
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
     >
-      {/* Subtle white radial highlight on hover */}
+      {/* Subtle hover radial highlight */}
       <motion.div
         className="absolute -inset-px pointer-events-none rounded-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0"
         style={{
           background: useMotionTemplate`
             radial-gradient(
-              400px circle at ${mouseX}px ${mouseY}px,
-              rgba(197, 168, 128, 0.03),
+              360px circle at ${mouseX}px ${mouseY}px,
+              rgba(197, 168, 128, 0.05),
               transparent 80%
             )
-          `
+          `,
         }}
       />
 
-      <div className="z-10 relative flex flex-col gap-5 flex-1">
-        {/* Cover Image & Layout Grid */}
-        <div className={`flex flex-col ${isFeatured ? 'lg:grid lg:grid-cols-12 lg:gap-8' : ''} gap-4`}>
-          {project.cover && (
-            <div className={`w-full rounded-sm overflow-hidden border relative bg-black/40 border-white/[0.04] ${
-              isFeatured ? 'lg:col-span-5 h-44 lg:h-full min-h-[160px]' : isVenture ? 'h-52' : 'h-36'
-            }`}>
-              <img
-                src={project.cover}
-                alt={project.title}
-                className={`w-full h-full ${isMt5 ? 'object-cover object-left-top' : isHylo ? 'object-cover object-top' : 'object-cover'} grayscale opacity-90 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700`}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#131315] via-transparent to-transparent opacity-80" />
-
-              {/* Cover Badges */}
-              {isStockAi && (
-                <div className="absolute top-3 right-3 z-20 bg-[#131315]/95 border border-primary/20 rounded-sm px-2 py-0.5 text-primary flex items-center gap-1.5 text-[8px] font-bold font-sora uppercase tracking-wider">
-                  <Crown size={10} className="fill-primary" />
-                  <span>PREMIER</span>
-                </div>
-              )}
-
-              {isParking && (
-                <div className="absolute top-3 right-3 z-20 bg-[#131315]/95 border border-primary/20 rounded-sm px-2 py-0.5 text-primary flex items-center gap-1.5 text-[8px] font-bold font-sora uppercase tracking-wider">
-                  <Sparkles size={10} className="fill-primary text-primary" />
-                  <span>SYSTEM</span>
-                </div>
-              )}
-
-              {isMumCare && (
-                <div className="absolute top-3 right-3 z-20 bg-[#131315]/95 border border-primary/20 rounded-sm px-2 py-0.5 text-primary flex items-center gap-1.5 text-[8px] font-bold font-sora uppercase tracking-wider">
-                  <Sparkles size={10} className="fill-primary text-primary" />
-                  <span>PLATFORM</span>
-                </div>
-              )}
-
-              {isMt5 && (
-                <div className="absolute top-3 right-3 z-20 bg-[#131315]/95 border border-primary/20 rounded-sm px-2 py-0.5 text-primary flex items-center gap-1.5 text-[8px] font-bold font-sora uppercase tracking-wider">
-                  <Sparkles size={10} className="fill-primary text-primary" />
-                  <span>MQL5 MARKET</span>
-                </div>
-              )}
-
-              {isHylo && (
-                <div className="absolute top-3 right-3 z-20 bg-[#131315]/95 border border-primary/20 rounded-sm px-2 py-0.5 text-primary flex items-center gap-1.5 text-[8px] font-bold font-sora uppercase tracking-wider">
-                  <Sparkles size={10} className="fill-primary text-primary" />
-                  <span>HYLO TECH</span>
-                </div>
-              )}
+      {/* Uniform Top Media Frame (16:10) */}
+      <button
+        type="button"
+        onClick={onOpenDetails}
+        className="relative z-10 w-full aspect-[16/10] overflow-hidden border-b border-white/[0.06] bg-[#0B0B0C] cursor-pointer focus:outline-none text-left block shrink-0"
+      >
+        {project.cover ? (
+          <img
+            src={project.cover}
+            alt={project.title}
+            className={`w-full h-full ${imagePositionClass} grayscale-[35%] opacity-90 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-700`}
+          />
+        ) : (
+          <div className="w-full h-full flex flex-col items-center justify-center gap-3 p-5 bg-[radial-gradient(circle_at_center,rgba(197,168,128,0.12),rgba(11,11,12,0.95)_70%)]">
+            <div className="w-11 h-11 rounded-sm bg-primary/10 border border-primary/25 flex items-center justify-center text-primary">
+              <Clapperboard size={20} />
             </div>
-          )}
-
-          {/* Details Column */}
-          <div className={`${isFeatured && project.cover ? 'lg:col-span-7' : isFeatured ? 'lg:col-span-12' : ''} flex flex-col justify-start`}>
-            <div className="flex justify-between items-center mb-3 gap-2">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[9px] px-2 py-0.5 rounded-sm font-bold font-mono border bg-primary/5 border-primary/20 text-primary tracking-wider uppercase">
-                  {project.role}
-                </span>
-                {project.subject && (
-                  <span className="text-[8px] px-2 py-0.5 rounded-sm font-bold font-mono tracking-widest border bg-white/5 border-white/10 text-gray-400">
-                    {project.id === 'stock-ai' ? '🔬 ' : isCapstone ? '🎓 ' : '📚 '}{project.subject}
-                  </span>
-                )}
-                {project.period && (
-                  <span className="text-[8px] px-2 py-0.5 rounded-sm font-bold font-mono tracking-widest border bg-white/5 border-white/10 text-gray-400">
-                    {project.period}
-                  </span>
-                )}
+            <div className="text-center">
+              <div className="text-sm font-bold font-sora tracking-wide text-white">
+                AI CINEMA
+              </div>
+              <div className="text-[9px] font-mono tracking-[0.2em] text-primary/80 uppercase mt-1">
+                FE · STUDIO · API
               </div>
             </div>
-
-            <h3 className="text-lg md:text-xl font-bold font-sora text-white mb-2 group-hover:text-primary transition-colors flex flex-wrap items-center gap-1.5">
-              <span>{project.title}</span>
-              {isStockAi && (
-                <span className="text-[7px] px-1.5 py-0.5 bg-secondary/10 border border-secondary/35 text-secondary font-bold rounded-sm tracking-wider uppercase font-sora">
-                  PROD ACTIVE
-                </span>
-              )}
-            </h3>
-
-            <p className="text-[11px] md:text-xs text-[#A0A0A5] font-sans leading-relaxed mb-4">
-              {project.subtitle}
-            </p>
-
-            {/* Asymmetrical Detail Additions: Business Goals & Challenges for Featured card */}
-            {isFeatured && (
-              <div className="flex flex-col gap-3 border-t border-white/[0.04] pt-4 mt-1 font-sans text-xs">
-                {project.businessGoal && (
-                  <div className="flex flex-col gap-0.5">
-                    <span className="text-[9px] font-bold font-sora tracking-widest text-primary uppercase">Business Goal</span>
-                    <p className="text-[#A0A0A5] leading-relaxed text-[11px]">{project.businessGoal}</p>
-                  </div>
-                )}
-                {project.challenges && (
-                  <div className="flex flex-col gap-0.5">
-                    <span className="text-[9px] font-bold font-sora tracking-widest text-secondary uppercase">Core Challenge</span>
-                    <p className="text-[#A0A0A5] leading-relaxed text-[11px]">{project.challenges}</p>
-                  </div>
-                )}
-              </div>
-            )}
           </div>
-        </div>
+        )}
 
-        {/* Tech Stack List */}
-        <div className="flex flex-wrap gap-1 mt-auto pt-2 border-t border-white/[0.04]">
-          {project.techStack.slice(0, maxVisibleTags).map(tech => (
-            <span
-              key={tech}
-              className="text-[9px] bg-[#0B0B0C] border border-white/[0.04] rounded-sm px-2 py-0.5 text-gray-300 font-mono"
-            >
-              {tech}
-            </span>
-          ))}
-          {project.techStack.length > maxVisibleTags && (
-            <span className="text-[9px] bg-[#0B0B0C] border border-white/[0.04] rounded-sm px-1.5 py-0.5 text-gray-500 font-mono">
-              +{project.techStack.length - maxVisibleTags}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#131315]/90 via-transparent to-transparent pointer-events-none" />
+
+        {coverBadge && (
+          <div className="absolute top-3 right-3 z-20 bg-[#0B0B0C]/90 border border-primary/25 rounded-sm px-2 py-0.5 text-primary flex items-center gap-1.5 text-[8px] font-bold font-sora uppercase tracking-wider backdrop-blur-sm">
+            {coverBadge.icon}
+            <span>{coverBadge.text}</span>
+          </div>
+        )}
+
+        {isStockAi && (
+          <div className="absolute top-3 left-3 z-20 bg-[#0B0B0C]/90 border border-secondary/35 rounded-sm px-2 py-0.5 text-secondary text-[8px] font-bold font-sora uppercase tracking-wider backdrop-blur-sm">
+            PROD ACTIVE
+          </div>
+        )}
+      </button>
+
+      {/* Card Body */}
+      <div className="relative z-10 flex flex-col flex-1 p-5 md:p-6">
+        {/* Meta Row */}
+        <div className="flex items-center justify-between gap-2 mb-3 min-h-[20px]">
+          <span className="text-[9px] px-2 py-0.5 rounded-sm font-bold font-mono border bg-primary/5 border-primary/20 text-primary tracking-wider uppercase truncate max-w-[65%]">
+            {isCapstone ? 'Capstone' : project.role.replace('Lead ', '')}
+          </span>
+          {(project.period || project.subject) && (
+            <span className="text-[8px] font-mono tracking-wider text-gray-400 uppercase whitespace-nowrap shrink-0">
+              {project.period ?? project.subject}
             </span>
           )}
         </div>
-      </div>
 
-      <div className="z-10 relative flex flex-col gap-2 mt-6 pt-4 border-t border-white/[0.04]">
-        {/* Buttons Grid */}
-        <button
-          onClick={onOpenDetails}
-          className={`w-full py-2.5 font-sora font-semibold text-[10px] tracking-widest uppercase rounded-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
-            isFeatured
-              ? 'bg-primary border border-primary text-black btn-editorial'
-              : 'bg-transparent text-white btn-editorial-outline'
-          }`}
-        >
-          <Layers size={12} />
-          {hasGallery && !isVenture ? 'VIEW INTERACTIVE DEMO' : 'VIEW PROJECT DETAILS'}
-        </button>
+        {/* Title (aligned baseline across cards) */}
+        <h3 className="text-base md:text-[17px] font-bold font-sora text-white group-hover:text-primary transition-colors leading-snug line-clamp-2 min-h-[2.75rem]">
+          {project.title}
+        </h3>
 
-        {/* Source/Github/Live Links */}
-        {linkCount > 0 && (
-          <div className={`grid grid-cols-1 ${linkCount >= 3 ? 'sm:grid-cols-3' : linkCount === 2 ? 'sm:grid-cols-2' : ''} gap-2 mt-1`}>
-            {externalLinks.map((link) => (
-              <a
-                key={link.url}
-                href={link.url}
-                target="_blank"
-                rel="noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="py-2 bg-[#0B0B0C] hover:bg-[#131315] border border-white/[0.04] hover:border-primary/25 text-gray-300 hover:text-primary font-sora font-semibold text-[9px] tracking-wider uppercase rounded-sm flex items-center justify-center gap-1.5 transition-colors"
+        {/* Concise Description */}
+        <p className="text-[11px] text-[#A0A0A5] font-sans leading-relaxed line-clamp-3 mt-2.5">
+          {project.subtitle}
+        </p>
+
+        {/* Bottom-Aligned Tech Stack + Actions */}
+        <div className="mt-auto pt-4 flex flex-col gap-3">
+          {/* Tech Stack (uniform single row feel) */}
+          <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/[0.05] min-h-[34px] items-center">
+            {project.techStack.slice(0, maxVisibleTags).map((tech) => (
+              <span
+                key={tech}
+                className="text-[9px] bg-[#0B0B0C] border border-white/[0.06] rounded-sm px-2 py-0.5 text-gray-300 font-mono whitespace-nowrap"
               >
-                <ExternalLink size={10} />
-                {link.label}
-              </a>
+                {tech}
+              </span>
             ))}
-            {hasDownload && (
-              <a
-                href={project.downloadPath}
-                download={!project.downloadPath.startsWith('http')}
-                target={project.downloadPath.startsWith('http') ? '_blank' : undefined}
-                rel={project.downloadPath.startsWith('http') ? 'noreferrer' : undefined}
-                onClick={(e) => e.stopPropagation()}
-                className="py-2 bg-[#0B0B0C] hover:bg-[#131315] border border-white/[0.04] text-gray-400 hover:text-white font-sora font-semibold text-[9px] tracking-wider uppercase rounded-sm flex items-center justify-center gap-1.5 transition-colors"
-              >
-                <Download size={10} />
-                {project.id === 'stock-ai' ? '(.EXE)' : '(.RAR)'}
-              </a>
-            )}
-            {hasGithub && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="py-2 bg-[#0B0B0C] hover:bg-[#131315] border border-white/[0.04] text-gray-400 hover:text-white font-sora font-semibold text-[9px] tracking-wider uppercase rounded-sm flex items-center justify-center gap-1.5 transition-colors"
-              >
-                <ExternalLink size={10} />
-                {project.githubBE ? 'FE CODE' : 'GITHUB'}
-              </a>
-            )}
-            {project.githubBE && (
-              <a
-                href={project.githubBE}
-                target="_blank"
-                rel="noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="py-2 bg-[#0B0B0C] hover:bg-[#131315] border border-white/[0.04] text-gray-400 hover:text-white font-sora font-semibold text-[9px] tracking-wider uppercase rounded-sm flex items-center justify-center gap-1.5 transition-colors"
-              >
-                <ExternalLink size={10} />
-                BE CODE
-              </a>
+            {project.techStack.length > maxVisibleTags && (
+              <span className="text-[9px] bg-[#0B0B0C] border border-white/[0.06] rounded-sm px-1.5 py-0.5 text-gray-500 font-mono">
+                +{project.techStack.length - maxVisibleTags}
+              </span>
             )}
           </div>
-        )}
 
-        {project.github === 'private' && (
-          <p className="text-[8px] text-[#E07A5F] font-bold font-sans italic text-center mt-2 flex items-center justify-center gap-1">
-            <Lock size={8} className="text-[#E07A5F] flex-shrink-0" />
-            Private repository. Contact me via Zalo or details form to request access.
-          </p>
-        )}
-        {project.demoNote && (
-          <p className="text-[9px] text-[#A0A0A5] font-sans italic text-center mt-2 flex items-center justify-center gap-1.5">
-            <Lock size={9} className="text-primary flex-shrink-0" />
-            {project.demoNote}
-          </p>
-        )}
+          {/* Primary Action */}
+          <button
+            type="button"
+            onClick={onOpenDetails}
+            className={`w-full py-2.5 font-sora font-semibold text-[10px] tracking-widest uppercase rounded-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+              isStockAi || isCapstone
+                ? 'bg-primary border border-primary text-black btn-editorial'
+                : 'bg-transparent text-white btn-editorial-outline'
+            }`}
+          >
+            <Layers size={12} />
+            {hasGallery && !isVenture ? 'VIEW INTERACTIVE DEMO' : 'VIEW DETAILS'}
+          </button>
+
+          {/* Secondary Links Strip (uniform height slot so primary buttons stay aligned) */}
+          <div className="min-h-[32px] flex items-center">
+            {linkCount > 0 ? (
+              <div
+                className={`w-full grid gap-2 ${
+                  linkCount >= 3
+                    ? 'grid-cols-3'
+                    : linkCount === 2
+                    ? 'grid-cols-2'
+                    : 'grid-cols-1'
+                }`}
+              >
+                {externalLinks.map((link) => (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    title={link.label}
+                    className="py-1.5 bg-[#0B0B0C] hover:bg-[#1A1A1E] border border-white/[0.06] hover:border-primary/30 text-gray-300 hover:text-primary font-sora font-semibold text-[9px] tracking-wider uppercase rounded-sm flex items-center justify-center gap-1 transition-colors whitespace-nowrap"
+                  >
+                    <ExternalLink size={10} />
+                    {getShortLinkLabel(link.label)}
+                  </a>
+                ))}
+                {hasDownload && (
+                  <a
+                    href={project.downloadPath}
+                    download={!project.downloadPath.startsWith('http')}
+                    target={project.downloadPath.startsWith('http') ? '_blank' : undefined}
+                    rel={project.downloadPath.startsWith('http') ? 'noreferrer' : undefined}
+                    onClick={(e) => e.stopPropagation()}
+                    className="py-1.5 bg-[#0B0B0C] hover:bg-[#1A1A1E] border border-white/[0.06] hover:border-primary/30 text-gray-400 hover:text-white font-sora font-semibold text-[9px] tracking-wider uppercase rounded-sm flex items-center justify-center gap-1 transition-colors whitespace-nowrap"
+                  >
+                    <Download size={10} />
+                    {isStockAi ? '.EXE' : '.RAR'}
+                  </a>
+                )}
+                {hasGithub && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="py-1.5 bg-[#0B0B0C] hover:bg-[#1A1A1E] border border-white/[0.06] hover:border-primary/30 text-gray-400 hover:text-white font-sora font-semibold text-[9px] tracking-wider uppercase rounded-sm flex items-center justify-center gap-1 transition-colors whitespace-nowrap"
+                  >
+                    <ExternalLink size={10} />
+                    {project.githubBE ? 'FE' : 'CODE'}
+                  </a>
+                )}
+                {project.githubBE && (
+                  <a
+                    href={project.githubBE}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="py-1.5 bg-[#0B0B0C] hover:bg-[#1A1A1E] border border-white/[0.06] hover:border-primary/30 text-gray-400 hover:text-white font-sora font-semibold text-[9px] tracking-wider uppercase rounded-sm flex items-center justify-center gap-1 transition-colors whitespace-nowrap"
+                  >
+                    <ExternalLink size={10} />
+                    BE
+                  </a>
+                )}
+              </div>
+            ) : (
+              <div className="w-full py-1.5 border border-dashed border-white/[0.05] rounded-sm text-center text-[9px] font-mono tracking-wider text-gray-500 uppercase">
+                Case Study · Click Details
+              </div>
+            )}
+          </div>
+
+          {/* Uniform footnote slot for exact row alignment */}
+          <div className="min-h-[14px] flex items-center justify-center">
+            {(project.github === 'private' || project.demoNote) && (
+              <p className="text-[9px] text-gray-500 font-sans italic text-center flex items-center justify-center gap-1 truncate">
+                <Lock size={9} className={project.github === 'private' ? 'text-[#E07A5F] shrink-0' : 'text-primary shrink-0'} />
+                <span className="truncate">
+                  {project.github === 'private'
+                    ? 'Private repo · Contact for access'
+                    : 'Demo accounts available on request'}
+                </span>
+              </p>
+            )}
+          </div>
+        </div>
       </div>
     </motion.div>
   );
