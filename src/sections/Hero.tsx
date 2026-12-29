@@ -38,7 +38,7 @@ export default function Hero() {
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="lg:col-span-8 flex flex-col items-start gap-8 text-left"
+          className="lg:col-span-8 flex flex-col items-start gap-6 text-left"
         >
           {/* Welcome Tagline */}
           <motion.div
@@ -68,8 +68,27 @@ export default function Hero() {
             {profileData.tagline}
           </motion.p>
 
+          {/* BA & Workflow Highlights */}
+          <motion.ul
+            variants={itemVariants}
+            className="flex flex-col gap-2.5 text-xs text-[#A0A0A5] font-sans leading-relaxed max-w-xl"
+          >
+            <li className="flex gap-2.5 items-start">
+              <span className="text-primary mt-0.5">•</span>
+              <span>
+                Strong understanding of end-to-end web/app business workflows: translating client pain points into structured user flows, core feature scopes, interactive demos/prototypes, and guided handovers.
+              </span>
+            </li>
+            <li className="flex gap-2.5 items-start">
+              <span className="text-primary mt-0.5">•</span>
+              <span>
+                Bridged business needs with practical technical solutions (UI/UX layout, data flows, Google Sheets/Apps Script & API automation) so non-technical clients clearly understood how the system works before implementation.
+              </span>
+            </li>
+          </motion.ul>
+
           {/* Actions */}
-          <motion.div variants={itemVariants} className="flex flex-wrap gap-4 mt-4">
+          <motion.div variants={itemVariants} className="flex flex-wrap gap-4 mt-2">
             <MagneticButton
               onClick={() => handleScrollTo('#projects')}
               className="py-3 px-8 bg-primary text-black font-sora font-semibold text-[10px] tracking-widest uppercase rounded-sm border border-primary btn-editorial transition-all cursor-pointer flex items-center gap-2"
