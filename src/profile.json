@@ -398,7 +398,7 @@
       "subtitle": "Stock analysis and macro-news aggregation tool for screening opportunities and entry/exit setups, paired with 3 published MetaTrader 5 Expert Advisors (Master Gold, Aureus NY Session, RedNews EA) on the MQL5 Market. Features multi-timeframe backtesting (D1/H4/H1), quantitative risk management (dynamic Stop Loss, drawdown limits), and 24/7 VPS operation generating steady supplemental income from personal capital.",
       "category": "venture",
       "period": "06/2025 – 12/2026",
-      "cover": "/projects/mt5-trading-system/cover.jpg",
+      "cover": "/projects/mt5-trading-system/cover.png",
       "role": "Personal Project",
       "businessGoal": "Combine stock analysis and macroeconomic news synthesis with disciplined automated trading bots on MetaTrader 5 to generate consistent supplemental income from personal capital while studying.",
       "challenges": "Validating multi-timeframe strategies (D1/H4/H1) across changing market regimes while enforcing strict quantitative risk-management rules—dynamic Stop Loss and drawdown caps—continuously on a 24/7 VPS.",
@@ -417,7 +417,7 @@
       "gallery": [
         {
           "type": "marketplace",
-          "image": "/projects/mt5-trading-system/cover.jpg",
+          "image": "/projects/mt5-trading-system/cover.png",
           "title": "Published MQL5 Market Seller Profile",
           "description": "Three MetaTrader 5 Expert Advisors published on the MQL5 Market: Master Gold Tre... (69 USD), Aureus NY Sessio... (129 USD), and RedNews EA Huy... (149 USD)."
         }
