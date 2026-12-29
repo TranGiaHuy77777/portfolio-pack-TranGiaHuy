@@ -17,6 +17,8 @@ interface Project {
   subject?: string;
   cover?: string;
   period?: string;
+  links?: { label: string; url: string }[];
+  demoNote?: string;
   gallery?: { type: string; image?: string; title: string; description: string }[];
 }
 
@@ -46,11 +48,13 @@ export default function ProjectCard({ project, isFeatured = false, onOpenDetails
   const isStockAi = project.id === 'stock-ai';
   const isParking = project.id === 'parking-building-management';
   const isMumCare = project.id === 'mumcare-platform';
+  const isCapstone = project.id === 'ai-cinema';
   const hasGallery = (project.gallery?.length ?? 0) > 0;
   const maxVisibleTags = isFeatured ? 8 : project.cover ? 4 : 6;
   const hasDownload = Boolean(project.downloadPath);
   const hasGithub = Boolean(project.github && project.github !== 'private');
-  const linkCount = (hasDownload ? 1 : 0) + (hasGithub ? 1 : 0) + (project.githubBE ? 1 : 0);
+  const externalLinks = project.links ?? [];
+  const linkCount = (hasDownload ? 1 : 0) + (hasGithub ? 1 : 0) + (project.githubBE ? 1 : 0) + externalLinks.length;
 
   return (
     <motion.div
@@ -58,7 +62,7 @@ export default function ProjectCard({ project, isFeatured = false, onOpenDetails
       onMouseMove={handleMouseMove}
       className={`group relative bg-[#131315]/80 backdrop-blur-md rounded-sm p-6 md:p-8 flex flex-col justify-between transition-all duration-500 border text-left ${
         isFeatured
-          ? 'min-h-[500px] lg:min-h-[480px] border-primary/20 hover:border-primary/40 hover:-translate-y-1'
+          ? `${project.cover ? 'min-h-[500px] lg:min-h-[480px]' : 'min-h-[340px]'} border-primary/20 hover:border-primary/40 hover:-translate-y-1`
           : project.cover
           ? 'min-h-[440px] border-white/[0.04] hover:border-primary/25 hover:-translate-y-1'
           : 'h-full min-h-[320px] border-white/[0.04] hover:border-primary/25 hover:-translate-y-1'
@@ -121,7 +125,7 @@ export default function ProjectCard({ project, isFeatured = false, onOpenDetails
           )}
 
           {/* Details Column */}
-          <div className={`${isFeatured ? 'lg:col-span-7' : ''} flex flex-col justify-start`}>
+          <div className={`${isFeatured && project.cover ? 'lg:col-span-7' : isFeatured ? 'lg:col-span-12' : ''} flex flex-col justify-start`}>
             <div className="flex justify-between items-center mb-3 gap-2">
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="text-[9px] px-2 py-0.5 rounded-sm font-bold font-mono border bg-primary/5 border-primary/20 text-primary tracking-wider uppercase">
@@ -129,7 +133,7 @@ export default function ProjectCard({ project, isFeatured = false, onOpenDetails
                 </span>
                 {project.subject && (
                   <span className="text-[8px] px-2 py-0.5 rounded-sm font-bold font-mono tracking-widest border bg-white/5 border-white/10 text-gray-400">
-                    {project.id === 'stock-ai' ? '🔬 ' : '📚 '}{project.subject}
+                    {project.id === 'stock-ai' ? '🔬 ' : isCapstone ? '🎓 ' : '📚 '}{project.subject}
                   </span>
                 )}
                 {project.period && (
@@ -205,9 +209,22 @@ export default function ProjectCard({ project, isFeatured = false, onOpenDetails
           {hasGallery ? 'VIEW INTERACTIVE DEMO' : 'VIEW PROJECT DETAILS'}
         </button>
 
-        {/* Source/Github Links */}
+        {/* Source/Github/Live Links */}
         {linkCount > 0 && (
-          <div className={`grid ${linkCount === 3 ? 'grid-cols-3' : linkCount === 2 ? 'grid-cols-2' : 'grid-cols-1'} gap-2 mt-1`}>
+          <div className={`grid grid-cols-1 ${linkCount >= 3 ? 'sm:grid-cols-3' : linkCount === 2 ? 'sm:grid-cols-2' : ''} gap-2 mt-1`}>
+            {externalLinks.map((link) => (
+              <a
+                key={link.url}
+                href={link.url}
+                target="_blank"
+                rel="noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="py-2 bg-[#0B0B0C] hover:bg-[#131315] border border-white/[0.04] hover:border-primary/25 text-gray-300 hover:text-primary font-sora font-semibold text-[9px] tracking-wider uppercase rounded-sm flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <ExternalLink size={10} />
+                {link.label}
+              </a>
+            ))}
             {hasDownload && (
               <a
                 href={project.downloadPath}
@@ -252,6 +269,12 @@ export default function ProjectCard({ project, isFeatured = false, onOpenDetails
           <p className="text-[8px] text-[#E07A5F] font-bold font-sans italic text-center mt-2 flex items-center justify-center gap-1">
             <Lock size={8} className="text-[#E07A5F] flex-shrink-0" />
             Private repository. Contact me via Zalo or details form to request access.
+          </p>
+        )}
+        {project.demoNote && (
+          <p className="text-[9px] text-[#A0A0A5] font-sans italic text-center mt-2 flex items-center justify-center gap-1.5">
+            <Lock size={9} className="text-primary flex-shrink-0" />
+            {project.demoNote}
           </p>
         )}
       </div>

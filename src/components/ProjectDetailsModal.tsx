@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Download, Check, Sparkles, Lock } from 'lucide-react';
+import { X, Download, Check, Sparkles, Lock, ExternalLink } from 'lucide-react';
 import canvasConfetti from 'canvas-confetti';
 
 const GithubIcon = ({ size = 14 }: { size?: number }) => (
@@ -26,6 +26,8 @@ interface Project {
   subject?: string;
   cover?: string;
   period?: string;
+  links?: { label: string; url: string }[];
+  demoNote?: string;
 }
 
 interface ProjectDetailsModalProps {
@@ -938,9 +940,11 @@ export default function ProjectDetailsModal({ project, onClose }: ProjectDetails
   };
 
   const isStockAi = project.id === 'stock-ai';
+  const isCapstone = project.id === 'ai-cinema';
   const hasGallery = project.gallery.length > 0;
   const hasDownload = Boolean(project.downloadPath);
   const hasGithub = Boolean(project.github && project.github !== 'private');
+  const externalLinks = project.links ?? [];
 
   return (
     <AnimatePresence>
@@ -1085,7 +1089,7 @@ export default function ProjectDetailsModal({ project, onClose }: ProjectDetails
                         ? 'bg-amber-950/40 border-primary/20 text-primary'
                         : 'bg-white/5 border-white/10 text-gray-400'
                     }`}>
-                      {project.id === 'stock-ai' ? '🔬 INDEPENDENT RESEARCH: ' : '📚 ACADEMIC COURSE: '}{project.subject}
+                      {project.id === 'stock-ai' ? '🔬 INDEPENDENT RESEARCH: ' : isCapstone ? '🎓 ' : '📚 ACADEMIC COURSE: '}{project.subject}
                     </span>
                   )}
                 </div>
@@ -1145,8 +1149,20 @@ export default function ProjectDetailsModal({ project, onClose }: ProjectDetails
             </div>
 
             {/* CTAs */}
-            {(hasDownload || hasGithub) && (
-              <div className={`grid grid-cols-1 ${hasDownload && hasGithub ? 'sm:grid-cols-2' : ''} gap-3 mt-6 border-t border-white/[0.04] pt-4`}>
+            {(hasDownload || hasGithub || externalLinks.length > 0) && (
+              <div className={`grid grid-cols-1 ${(hasDownload ? 1 : 0) + (hasGithub ? 1 : 0) + externalLinks.length >= 2 ? 'sm:grid-cols-2' : ''} gap-3 mt-6 border-t border-white/[0.04] pt-4`}>
+                {externalLinks.map((link) => (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="py-2.5 px-4 bg-[#131315] border border-primary/20 text-primary font-sora font-semibold text-xs rounded-sm flex items-center justify-center gap-1.5 hover:bg-primary/10 transition-all duration-200"
+                  >
+                    <ExternalLink size={14} />
+                    {link.label}
+                  </a>
+                ))}
                 {hasDownload && (
                   <a
                     href={project.downloadPath}
@@ -1178,6 +1194,12 @@ export default function ProjectDetailsModal({ project, onClose }: ProjectDetails
               <p className="text-[10px] text-[#E07A5F] font-bold font-sans italic text-center mt-3 flex items-center justify-center gap-1.5">
                 <Lock size={10} className="text-[#E07A5F] flex-shrink-0" />
                 Private repository. Contact me via Zalo or details form to request access.
+              </p>
+            )}
+            {project.demoNote && (
+              <p className="text-[10px] text-[#A0A0A5] font-sans italic text-center mt-3 flex items-center justify-center gap-1.5">
+                <Lock size={10} className="text-primary flex-shrink-0" />
+                {project.demoNote}
               </p>
             )}
           </div>

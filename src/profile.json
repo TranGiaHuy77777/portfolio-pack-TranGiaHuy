@@ -362,6 +362,42 @@
       "github": "",
       "demo": "",
       "gallery": []
+    },
+    {
+      "id": "ai-cinema",
+      "title": "AI Cinema – Coin-Based Streaming System",
+      "subtitle": "Capstone Project: A Coin-Based Streaming System for AI-Generated Movies — multi-role ecosystem connecting Viewer Web, Studio Portal, and Backend API.",
+      "subject": "Capstone Project",
+      "role": "Capstone Project",
+      "businessGoal": "Build a coin-based streaming platform tailored for AI-generated movies, connecting viewers, creators, studios, reviewers, staff, and administrators in one unified ecosystem.",
+      "challenges": "Coordinating three live web services (Viewer Web FE, Studio Portal, and Backend API) with role-based workflows across Studio, Creator, Reviewer, Staff, and Admin accounts.",
+      "learnings": "Gained hands-on capstone experience designing multi-portal streaming architectures, role-based access control, and deploying live environments for end-to-end testing.",
+      "techStack": [
+        "Capstone Project",
+        "AI-Generated Movies",
+        "Coin-Based Streaming",
+        "Multi-Role RBAC",
+        "Web FE / Studio / API"
+      ],
+      "downloadPath": "",
+      "github": "",
+      "demo": "https://ai-cinema-web.duckdns.org",
+      "links": [
+        {
+          "label": "LIVE WEB (FE)",
+          "url": "https://ai-cinema-web.duckdns.org"
+        },
+        {
+          "label": "STUDIO PORTAL",
+          "url": "https://ai-cinema-studio.duckdns.org"
+        },
+        {
+          "label": "BACKEND API",
+          "url": "https://ai-cinema-api.duckdns.org"
+        }
+      ],
+      "demoNote": "Multi-role demo accounts (Studio, Creator, Reviewer, Staff, Admin) are available on request via Zalo or the Contact form.",
+      "gallery": []
     }
   ]
 }

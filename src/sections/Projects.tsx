@@ -20,6 +20,8 @@ interface Project {
   cover?: string;
   category?: string;
   period?: string;
+  links?: { label: string; url: string }[];
+  demoNote?: string;
 }
 
 export default function Projects() {
@@ -27,7 +29,10 @@ export default function Projects() {
 
   const projects: Project[] = profileData.projects;
   const personalProjects = projects.filter(p => p.id === 'stock-ai');
-  const academicProjects = projects.filter(p => p.id !== 'stock-ai' && p.category !== 'venture');
+  const capstoneProjects = projects.filter(p => p.id === 'ai-cinema');
+  const academicProjects = projects.filter(
+    p => p.id !== 'stock-ai' && p.id !== 'ai-cinema' && p.category !== 'venture'
+  );
   const ventureProjects = projects.filter(p => p.category === 'venture');
 
   return (
@@ -80,6 +85,23 @@ export default function Projects() {
             </div>
           </div>
         </div>
+
+        {/* Capstone Project Highlight (Full Width) */}
+        {capstoneProjects.length > 0 && (
+          <div className="flex flex-col gap-4 max-w-6xl w-full mx-auto">
+            <span className="text-[9px] font-bold font-mono tracking-widest text-primary uppercase text-left pl-1">
+              [ capstone project ]
+            </span>
+            {capstoneProjects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                isFeatured={true}
+                onOpenDetails={() => setSelectedProject(project)}
+              />
+            ))}
+          </div>
+        )}
 
         {/* Ventures & Automation Row (1 col mobile, 2 cols desktop) */}
         {ventureProjects.length > 0 && (
