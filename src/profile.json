@@ -145,6 +145,12 @@
         "UI/UX Prototyping",
         "AI Automation",
         "Client Consultation"
+      ],
+      "images": [
+        {
+          "src": "/projects/hylo-tech/cover.png",
+          "caption": "HYLO TECH Website & AI Assistant"
+        }
       ]
     },
     {
@@ -160,6 +166,12 @@
         "Google Sheets/Apps Script",
         "MQL5",
         "Data Analysis"
+      ],
+      "images": [
+        {
+          "src": "/projects/mt5-trading-system/cover.png",
+          "caption": "MQL5 Market – Published EAs"
+        }
       ]
     },
     {

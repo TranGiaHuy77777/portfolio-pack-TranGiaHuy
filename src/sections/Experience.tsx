@@ -117,18 +117,30 @@ export default function Experience() {
 
                   {/* Proof Gallery Images */}
                   {exp.images && exp.images.length > 0 && (
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-5 mt-5 border-t border-white/[0.04]">
+                    <div
+                      className={`grid gap-2.5 pt-5 mt-5 border-t border-white/[0.04] ${
+                        exp.images.length === 1
+                          ? 'grid-cols-1 max-w-md'
+                          : exp.images.length === 2
+                          ? 'grid-cols-1 sm:grid-cols-2'
+                          : 'grid-cols-1 sm:grid-cols-3'
+                      }`}
+                    >
                       {exp.images.map((img) => (
                         <button
                           key={img.src}
                           type="button"
                           onClick={() => setSelectedImage(img)}
-                          className="group/img relative aspect-[4/3] w-full overflow-hidden rounded-sm border border-white/[0.06] bg-[#0B0B0C] cursor-pointer focus:outline-none focus:border-primary/40"
+                          className={`group/img relative w-full overflow-hidden rounded-sm border border-white/[0.06] bg-[#0B0B0C] cursor-pointer focus:outline-none focus:border-primary/40 ${
+                            exp.images!.length === 1 ? 'aspect-[2/1]' : 'aspect-[4/3]'
+                          }`}
                         >
                           <img
                             src={img.src}
                             alt={img.caption}
-                            className="w-full h-full object-cover opacity-85 group-hover/img:opacity-100 group-hover/img:scale-105 transition-all duration-500"
+                            className={`w-full h-full object-cover ${
+                              exp.images!.length === 1 ? 'object-left-top' : ''
+                            } opacity-90 group-hover/img:opacity-100 group-hover/img:scale-105 transition-all duration-500`}
                           />
                           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-2.5 py-2 text-left">
                             <span className="text-[9px] font-mono tracking-wider text-gray-200 uppercase">
