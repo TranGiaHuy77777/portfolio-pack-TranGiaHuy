@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Briefcase, X } from 'lucide-react';
+import { Briefcase, ExternalLink, X } from 'lucide-react';
 import profileData from '../profile.json';
 
 interface ExperienceImage {
@@ -15,6 +15,10 @@ interface ExperienceItem {
   duration?: string;
   highlights: string[];
   tags?: string[];
+  link?: {
+    label: string;
+    url: string;
+  };
   images?: ExperienceImage[];
 }
 
@@ -103,6 +107,17 @@ export default function Experience() {
                         </p>
                       </div>
                     </div>
+                    {exp.link && (
+                      <a
+                        href={exp.link.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-[#0B0B0C] border border-primary/25 text-primary hover:bg-primary/10 text-[10px] font-mono tracking-wider uppercase transition-colors shrink-0 self-start"
+                      >
+                        <ExternalLink size={11} />
+                        {exp.link.label}
+                      </a>
+                    )}
                   </div>
 
                   {/* Highlights list */}

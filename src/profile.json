@@ -151,6 +151,10 @@
         "AI Automation",
         "Client Consultation"
       ],
+      "link": {
+        "label": "hylotechvn.com",
+        "url": "https://hylotechvn.com"
+      },
       "images": [
         {
           "src": "/projects/hylo-tech/cover.png",
@@ -407,7 +411,13 @@
       ],
       "downloadPath": "",
       "github": "",
-      "demo": "",
+      "demo": "https://hylotechvn.com",
+      "links": [
+        {
+          "label": "LIVE SITE",
+          "url": "https://hylotechvn.com"
+        }
+      ],
       "gallery": [
         {
           "type": "website",
