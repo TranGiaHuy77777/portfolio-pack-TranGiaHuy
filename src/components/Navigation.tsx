@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ExternalLink } from 'lucide-react';
 import profileData from '../profile.json';
 
 export default function Navigation() {
@@ -84,7 +84,7 @@ export default function Navigation() {
         </a>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center md:gap-4 lg:gap-7">
           {navLinks.map((link) => (
             <a
               key={link.name}
@@ -95,6 +95,15 @@ export default function Navigation() {
               {link.name}
             </a>
           ))}
+          <a
+            href="https://hylotechvn.com"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border border-primary/30 bg-primary/5 hover:bg-primary/15 text-primary text-[10px] font-sora font-semibold tracking-widest uppercase transition-colors duration-300 whitespace-nowrap"
+          >
+            hylotechvn.com
+            <ExternalLink size={11} />
+          </a>
         </div>
 
         {/* Mobile menu toggle */}
@@ -123,6 +132,16 @@ export default function Navigation() {
               {link.name}
             </a>
           ))}
+          <a
+            href="https://hylotechvn.com"
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => setIsOpen(false)}
+            className="inline-flex items-center justify-center gap-2 mt-1 py-2.5 px-4 rounded-sm border border-primary/30 bg-primary/5 hover:bg-primary/15 text-primary text-xs font-sora font-semibold tracking-widest uppercase transition-colors duration-200"
+          >
+            hylotechvn.com
+            <ExternalLink size={12} />
+          </a>
         </motion.div>
       )}
     </nav>

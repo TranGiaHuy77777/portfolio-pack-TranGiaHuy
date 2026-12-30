@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, GraduationCap, Target, BookOpen } from 'lucide-react';
+import { ArrowRight, ExternalLink, GraduationCap, Target, BookOpen } from 'lucide-react';
 import Scene3D from '../components/Scene3D';
 import MagneticButton from '../components/MagneticButton';
 import profileData from '../profile.json';
@@ -105,6 +105,16 @@ export default function Hero() {
             >
               About Me
             </MagneticButton>
+
+            <a
+              href="https://hylotechvn.com"
+              target="_blank"
+              rel="noreferrer"
+              className="py-3 px-6 bg-[#131315]/80 hover:bg-primary/10 text-primary font-sora font-semibold text-[10px] tracking-widest uppercase rounded-sm border border-primary/30 hover:border-primary/60 transition-all cursor-pointer inline-flex items-center gap-2"
+            >
+              hylotechvn.com
+              <ExternalLink size={12} />
+            </a>
           </motion.div>
         </motion.div>
 
